@@ -169,3 +169,60 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage();
+// SAMVIDHAN mobile app bottom navigation
+(function () {
+  const nav = document.createElement("nav");
+  nav.className = "app-bottom-nav";
+  nav.setAttribute("aria-label", "App navigation");
+
+  nav.innerHTML = `
+    <a href="#home" class="active">
+      <span class="nav-icon">⌂</span>
+      <span>Home</span>
+    </a>
+    <a href="#articles">
+      <span class="nav-icon">📖</span>
+      <span>Articles</span>
+    </a>
+    <a href="#quiz">
+      <span class="nav-icon">✎</span>
+      <span>Quiz</span>
+    </a>
+    <a href="#notes">
+      <span class="nav-icon">▤</span>
+      <span>Notes</span>
+    </a>
+  `;
+
+  document.body.appendChild(nav);
+
+  const links = nav.querySelectorAll("a");
+
+  links.forEach(link => {
+    link.addEventListener("click", () => {
+      links.forEach(item => item.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
+
+  const sections = ["home", "articles", "quiz", "notes"]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(section => observer.observe(section));
+  }
+})();
