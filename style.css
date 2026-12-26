@@ -201,3 +201,97 @@ body.modal-open{overflow:hidden}
     display: none;
   }
 }
+
+/* SAMVIDHAN SPLASH SCREEN */
+
+#appSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071f45;
+  color: white;
+  text-align: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#appSplash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  padding: 25px;
+  animation: splashEnter 1s ease;
+}
+
+.splash-chakra {
+  color: #ff9933;
+  font-size: 85px;
+  line-height: 1.2;
+  animation: chakraSpin 8s linear infinite;
+}
+
+.splash-content h1 {
+  margin: 15px 0 5px;
+  color: #fff;
+  font-size: 35px;
+  letter-spacing: 5px;
+}
+
+.splash-content p {
+  color: #ffcc80;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.splash-tricolour {
+  display: flex;
+  width: 160px;
+  height: 5px;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.splash-tricolour span {
+  flex: 1;
+}
+
+.splash-tricolour span:nth-child(1) {
+  background: #ff9933;
+}
+
+.splash-tricolour span:nth-child(2) {
+  background: white;
+}
+
+.splash-tricolour span:nth-child(3) {
+  background: #138808;
+}
+
+.splash-content small {
+  color: #dce6f2;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@keyframes chakraSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes splashEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
