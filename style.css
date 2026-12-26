@@ -48,3 +48,156 @@ body{background:#fffaf1}
 .modal-close{min-width:120px}
 body.modal-open{overflow:hidden}
 @media(max-width:650px){.article-modal{padding:10px}.article-modal-panel{max-height:92vh;padding:19px}.hero-content:before{font-size:8px;letter-spacing:.7px}.article-section .section-wrap:before{display:none}}
+
+/* =====================================
+   SAMVIDHAN MOBILE APP REDESIGN
+===================================== */
+
+@media (max-width: 650px) {
+  body {
+    padding-bottom: 78px;
+    background: #fffaf1;
+  }
+
+  .site-header {
+    min-height: 66px;
+    padding: 9px 15px;
+    box-shadow: 0 3px 14px #071f4515;
+  }
+
+  .brand {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .chakra {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero {
+    padding: 42px 22px 35px;
+  }
+
+  h1 {
+    font-size: 37px;
+    line-height: 1.2;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .button {
+    padding: 12px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  .hero-seal {
+    border-radius: 14px;
+    box-shadow: 0 12px 30px #17365720;
+  }
+
+  .section-wrap {
+    padding: 42px 17px;
+  }
+
+  .info-card,
+  .article-card,
+  .quiz-box,
+  .notes-preview {
+    border-radius: 13px;
+    box-shadow: 0 5px 18px #071f4510;
+  }
+
+  .info-card {
+    padding: 22px;
+  }
+
+  .article-card {
+    padding: 18px;
+  }
+
+  .search-row input {
+    border-radius: 10px;
+    min-height: 47px;
+  }
+
+  .quiz-box {
+    padding: 19px;
+  }
+
+  .answer-option {
+    border-radius: 9px;
+    padding: 14px;
+  }
+
+  .notes-preview {
+    padding: 20px;
+  }
+
+  .app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    height: 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    background: #ffffff;
+    border-top: 1px solid #e8dfce;
+    box-shadow: 0 -5px 20px #071f4515;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .app-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #687589;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 2px;
+  }
+
+  .app-bottom-nav a .nav-icon {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .app-bottom-nav a.active {
+    color: #123c70;
+  }
+
+  .app-bottom-nav a.active .nav-icon {
+    color: #138808;
+  }
+
+  html {
+    scroll-padding-top: 80px;
+    scroll-behavior: smooth;
+  }
+
+  main > section {
+    scroll-margin-top: 78px;
+  }
+}
+
+@media (min-width: 651px) {
+  .app-bottom-nav {
+    display: none;
+  }
+}
