@@ -295,3 +295,98 @@ body.modal-open{overflow:hidden}
     transform: translateY(0);
   }
 }
+/* SAMVIDHAN PREMIUM APP DASHBOARD */
+
+@media (max-width: 650px) {
+
+  body {
+    background: #f3f6fb;
+    color: #102c50;
+  }
+
+  .site-header {
+    background: #071f45;
+    color: white;
+    border-bottom: 3px solid #ff9933;
+  }
+
+  .site-header .brand {
+    color: white;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, #071f45, #123c70);
+    color: white;
+    min-height: 420px;
+    border-radius: 0 0 28px 28px;
+    padding: 38px 22px;
+  }
+
+  .hero h1 {
+    color: white;
+    font-size: 36px;
+  }
+
+  .hero-copy {
+    color: #dbe7f5;
+  }
+
+  .hero-seal {
+    border: 2px solid #ff9933;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 12px;
+  }
+
+  .section-wrap {
+    padding: 30px 16px;
+  }
+
+  .section-wrap h2 {
+    color: #071f45;
+    font-size: 23px;
+  }
+
+  .info-card,
+  .article-card,
+  .quiz-box,
+  .notes-preview {
+    background: white;
+    border: 1px solid #e2e9f2;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px #071f4510;
+  }
+
+  .button {
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  .app-bottom-nav {
+    background: #071f45 !important;
+    border-top: 3px solid #ff9933;
+    height: 72px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .app-bottom-nav a {
+    color: #c7d4e5;
+  }
+
+  .app-bottom-nav a.active {
+    color: #ff9933;
+  }
+
+  .app-bottom-nav a.active .nav-icon {
+    color: #ff9933;
+  }
+
+  .app-bottom-nav a:after {
+    display: none;
+  }
+
+  .site-footer {
+    background: #071f45;
+    color: white;
+  }
+}
