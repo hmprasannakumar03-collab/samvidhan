@@ -265,6 +265,72 @@ setLanguage();
   document.body.appendChild(nav);
 })();
 
+// SAMVIDHAN APP SCREEN NAVIGATION
+(function () {
+  const nav = document.querySelector(".app-bottom-nav");
+  const main = document.querySelector("main");
+
+  if (!nav || !main) return;
+
+  const screenIds = [
+    "home", "preamble", "rights",
+    "articles", "quiz", "notes"
+  ];
+
+  const home = document.getElementById("home");
+  const dashboard = document.getElementById("appDashboard");
+
+  function showScreen(id) {
+    if (!screenIds.includes(id)) return;
+
+    Array.from(main.children).forEach(section => {
+      section.style.display =
+        section.id === id ? "" : "none";
+    });
+
+    if (home && dashboard) {
+      Array.from(home.children).forEach(child => {
+        if (child !== dashboard) {
+          child.style.display = "none";
+        }
+      });
+
+      dashboard.style.display = id === "home" ? "" : "none";
+    }
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === "#" + id
+      );
+    });
+
+    document.body.classList.add("app-screen-mode");
+    window.scrollTo(0, 0);
+  }
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      showScreen(this.getAttribute("href").slice(1));
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link || nav.contains(link)) return;
+
+    const id = link.getAttribute("href").slice(1);
+
+    if (screenIds.includes(id)) {
+      event.preventDefault();
+      showScreen(id);
+    }
+  });
+
+  showScreen("home");
+})();
 
 
 // SAMVIDHAN splash screen control
