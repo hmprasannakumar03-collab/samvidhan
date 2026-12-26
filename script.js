@@ -186,7 +186,19 @@ setLanguage();
         screen.style.display = screenId === id ? "" : "none";
       }
     });
+// Hide original Home content when dashboard is active
+const home = document.getElementById("home");
+const dashboard = document.getElementById("appDashboard");
 
+if (home && dashboard) {
+  Array.from(home.children).forEach(child => {
+    if (child !== dashboard) {
+      child.style.display = id === "home" ? "none" : "";
+    }
+  });
+
+  dashboard.style.display = id === "home" ? "" : "none";
+}
     nav.querySelectorAll("a").forEach(link => {
       link.classList.toggle(
         "active",
