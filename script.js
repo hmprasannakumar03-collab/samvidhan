@@ -304,5 +304,5 @@ window.addEventListener("load", function () {
     </div>
   `;
 
-  home.insertAdjacentElement("afterend", dashboard);
+  home.prepend(dashboard);
 })();
