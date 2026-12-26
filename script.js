@@ -226,3 +226,19 @@ setLanguage();
     sections.forEach(section => observer.observe(section));
   }
 })();
+
+// SAMVIDHAN splash screen control
+window.addEventListener("load", function () {
+  const splash = document.getElementById("appSplash");
+
+  if (splash) {
+    setTimeout(function () {
+      splash.classList.add("hide");
+
+      setTimeout(function () {
+        splash.remove();
+      }, 700);
+
+    }, 1800);
+  }
+});
