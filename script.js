@@ -169,62 +169,55 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage();
-// SAMVIDHAN mobile app bottom navigation
+// SAMVIDHAN APP SCREEN NAVIGATION
 (function () {
-  const nav = document.createElement("nav");
-  nav.className = "app-bottom-nav";
-  nav.setAttribute("aria-label", "App navigation");
+  const nav = document.querySelector(".app-bottom-nav");
+  if (!nav) return;
 
-  nav.innerHTML = `
-    <a href="#home" class="active">
-      <span class="nav-icon">⌂</span>
-      <span>Home</span>
-    </a>
-    <a href="#articles">
-      <span class="nav-icon">📖</span>
-      <span>Articles</span>
-    </a>
-    <a href="#quiz">
-      <span class="nav-icon">✎</span>
-      <span>Quiz</span>
-    </a>
-    <a href="#notes">
-      <span class="nav-icon">▤</span>
-      <span>Notes</span>
-    </a>
-  `;
+  const screenIds = [
+    "home", "preamble", "rights",
+    "articles", "quiz", "notes"
+  ];
 
-  document.body.appendChild(nav);
+  function showScreen(id) {
+    screenIds.forEach(screenId => {
+      const screen = document.getElementById(screenId);
+      if (screen) {
+        screen.style.display = screenId === id ? "" : "none";
+      }
+    });
 
-  const links = nav.querySelectorAll("a");
+    nav.querySelectorAll("a").forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === "#" + id
+      );
+    });
 
-  links.forEach(link => {
-    link.addEventListener("click", () => {
-      links.forEach(item => item.classList.remove("active"));
-      link.classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      showScreen(this.getAttribute("href").slice(1));
     });
   });
 
-  const sections = ["home", "articles", "quiz", "notes"]
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          links.forEach(link => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === "#" + entry.target.id
-            );
-          });
-        }
-      });
-    }, { threshold: 0.35 });
+    if (!link || nav.contains(link)) return;
 
-    sections.forEach(section => observer.observe(section));
-  }
+    const id = link.getAttribute("href").slice(1);
+
+    if (screenIds.includes(id)) {
+      event.preventDefault();
+      showScreen(id);
+    }
+  });
+
+  showScreen("home");
 })();
 
 // SAMVIDHAN splash screen control
