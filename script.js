@@ -169,6 +169,70 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage();
+// SAMVIDHAN Premium App Dashboard
+(function () {
+  const home = document.getElementById("home");
+
+  if (!home || document.getElementById("appDashboard")) return;
+
+  const dashboard = document.createElement("section");
+  dashboard.id = "appDashboard";
+  dashboard.innerHTML = `
+    <div class="dashboard-heading">
+      <p class="dashboard-label">YOUR CONSTITUTION LEARNING SPACE</p>
+      <h2>Explore SAMVIDHAN</h2>
+      <p>Understand your rights, duties and the Constitution of India.</p>
+    </div>
+
+    <div class="dashboard-quote">
+      <span>☸</span>
+      <div>
+        <strong>WE, THE PEOPLE OF INDIA</strong>
+        <p>Justice • Liberty • Equality • Fraternity</p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <a href="#preamble" class="dashboard-card">
+        <span>📜</span>
+        <strong>Preamble</strong>
+        <small>Know our ideals</small>
+      </a>
+
+      <a href="#rights" class="dashboard-card">
+        <span>⚖️</span>
+        <strong>Fundamental Rights</strong>
+        <small>Know your rights</small>
+      </a>
+
+      <a href="#articles" class="dashboard-card">
+        <span>📖</span>
+        <strong>Constitution Articles</strong>
+        <small>Explore the articles</small>
+      </a>
+
+      <a href="#quiz" class="dashboard-card">
+        <span>✍️</span>
+        <strong>Test Your Knowledge</strong>
+        <small>Take a quiz</small>
+      </a>
+
+      <a href="#notes" class="dashboard-card">
+        <span>📚</span>
+        <strong>Study Notes</strong>
+        <small>Learn and revise</small>
+      </a>
+
+      <a href="#home" class="dashboard-card">
+        <span>🇮🇳</span>
+        <strong>Our Constitution</strong>
+        <small>Learn about India</small>
+      </a>
+    </div>
+  `;
+
+  home.prepend(dashboard);
+})();
 
 // SAMVIDHAN APP SCREEN NAVIGATION
 (function () {
@@ -253,67 +317,3 @@ window.addEventListener("load", function () {
     }, 1800);
   }
 });
-// SAMVIDHAN Premium App Dashboard
-(function () {
-  const home = document.getElementById("home");
-
-  if (!home || document.getElementById("appDashboard")) return;
-
-  const dashboard = document.createElement("section");
-  dashboard.id = "appDashboard";
-  dashboard.innerHTML = `
-    <div class="dashboard-heading">
-      <p class="dashboard-label">YOUR CONSTITUTION LEARNING SPACE</p>
-      <h2>Explore SAMVIDHAN</h2>
-      <p>Understand your rights, duties and the Constitution of India.</p>
-    </div>
-
-    <div class="dashboard-quote">
-      <span>☸</span>
-      <div>
-        <strong>WE, THE PEOPLE OF INDIA</strong>
-        <p>Justice • Liberty • Equality • Fraternity</p>
-      </div>
-    </div>
-
-    <div class="dashboard-grid">
-      <a href="#preamble" class="dashboard-card">
-        <span>📜</span>
-        <strong>Preamble</strong>
-        <small>Know our ideals</small>
-      </a>
-
-      <a href="#rights" class="dashboard-card">
-        <span>⚖️</span>
-        <strong>Fundamental Rights</strong>
-        <small>Know your rights</small>
-      </a>
-
-      <a href="#articles" class="dashboard-card">
-        <span>📖</span>
-        <strong>Constitution Articles</strong>
-        <small>Explore the articles</small>
-      </a>
-
-      <a href="#quiz" class="dashboard-card">
-        <span>✍️</span>
-        <strong>Test Your Knowledge</strong>
-        <small>Take a quiz</small>
-      </a>
-
-      <a href="#notes" class="dashboard-card">
-        <span>📚</span>
-        <strong>Study Notes</strong>
-        <small>Learn and revise</small>
-      </a>
-
-      <a href="#home" class="dashboard-card">
-        <span>🇮🇳</span>
-        <strong>Our Constitution</strong>
-        <small>Learn about India</small>
-      </a>
-    </div>
-  `;
-
-  home.prepend(dashboard);
-})();
