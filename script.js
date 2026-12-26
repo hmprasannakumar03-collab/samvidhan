@@ -169,70 +169,7 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage();
-// SAMVIDHAN Premium App Dashboard
-(function () {
-  const home = document.getElementById("home");
 
-  if (!home || document.getElementById("appDashboard")) return;
-
-  const dashboard = document.createElement("section");
-  dashboard.id = "appDashboard";
-  dashboard.innerHTML = `
-    <div class="dashboard-heading">
-      <p class="dashboard-label">YOUR CONSTITUTION LEARNING SPACE</p>
-      <h2>Explore SAMVIDHAN</h2>
-      <p>Understand your rights, duties and the Constitution of India.</p>
-    </div>
-
-    <div class="dashboard-quote">
-      <span>☸</span>
-      <div>
-        <strong>WE, THE PEOPLE OF INDIA</strong>
-        <p>Justice • Liberty • Equality • Fraternity</p>
-      </div>
-    </div>
-
-    <div class="dashboard-grid">
-      <a href="#preamble" class="dashboard-card">
-        <span>📜</span>
-        <strong>Preamble</strong>
-        <small>Know our ideals</small>
-      </a>
-
-      <a href="#rights" class="dashboard-card">
-        <span>⚖️</span>
-        <strong>Fundamental Rights</strong>
-        <small>Know your rights</small>
-      </a>
-
-      <a href="#articles" class="dashboard-card">
-        <span>📖</span>
-        <strong>Constitution Articles</strong>
-        <small>Explore the articles</small>
-      </a>
-
-      <a href="#quiz" class="dashboard-card">
-        <span>✍️</span>
-        <strong>Test Your Knowledge</strong>
-        <small>Take a quiz</small>
-      </a>
-
-      <a href="#notes" class="dashboard-card">
-        <span>📚</span>
-        <strong>Study Notes</strong>
-        <small>Learn and revise</small>
-      </a>
-
-      <a href="#home" class="dashboard-card">
-        <span>🇮🇳</span>
-        <strong>Our Constitution</strong>
-        <small>Learn about India</small>
-      </a>
-    </div>
-  `;
-
-  home.prepend(dashboard);
-})();
 
 
 // SAMVIDHAN MOBILE APP BOTTOM NAVIGATION
@@ -265,6 +202,72 @@ setLanguage();
   document.body.appendChild(nav);
 })();
 
+// SAMVIDHAN APP SCREEN NAVIGATION
+(function () {
+  const nav = document.querySelector(".app-bottom-nav");
+  const main = document.querySelector("main");
+
+  if (!nav || !main) return;
+
+  const screenIds = [
+    "home", "preamble", "rights",
+    "articles", "quiz", "notes"
+  ];
+
+  const home = document.getElementById("home");
+  const dashboard = document.getElementById("appDashboard");
+
+  function showScreen(id) {
+    if (!screenIds.includes(id)) return;
+
+    Array.from(main.children).forEach(section => {
+      section.style.display =
+        section.id === id ? "" : "none";
+    });
+
+    if (home && dashboard) {
+      Array.from(home.children).forEach(child => {
+        if (child !== dashboard) {
+          child.style.display = "none";
+        }
+      });
+
+      dashboard.style.display = id === "home" ? "" : "none";
+    }
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === "#" + id
+      );
+    });
+
+    document.body.classList.add("app-screen-mode");
+    window.scrollTo(0, 0);
+  }
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      showScreen(this.getAttribute("href").slice(1));
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link || nav.contains(link)) return;
+
+    const id = link.getAttribute("href").slice(1);
+
+    if (screenIds.includes(id)) {
+      event.preventDefault();
+      showScreen(id);
+    }
+  });
+
+  showScreen("home");
+})();
 
 
 // SAMVIDHAN splash screen control
