@@ -234,6 +234,37 @@ setLanguage();
   home.prepend(dashboard);
 })();
 
+
+// SAMVIDHAN MOBILE APP BOTTOM NAVIGATION
+(function () {
+  if (document.querySelector(".app-bottom-nav")) return;
+
+  const nav = document.createElement("nav");
+  nav.className = "app-bottom-nav";
+  nav.setAttribute("aria-label", "App navigation");
+
+  nav.innerHTML = `
+    <a href="#home" class="active">
+      <span class="nav-icon">⌂</span>
+      <span>Home</span>
+    </a>
+    <a href="#articles">
+      <span class="nav-icon">📖</span>
+      <span>Articles</span>
+    </a>
+    <a href="#quiz">
+      <span class="nav-icon">✍️</span>
+      <span>Quiz</span>
+    </a>
+    <a href="#notes">
+      <span class="nav-icon">📚</span>
+      <span>Notes</span>
+    </a>
+  `;
+
+  document.body.appendChild(nav);
+})();
+
 // SAMVIDHAN APP SCREEN NAVIGATION
 (function () {
   const nav = document.querySelector(".app-bottom-nav");
