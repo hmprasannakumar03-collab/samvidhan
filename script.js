@@ -169,36 +169,40 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage();
+
 // SAMVIDHAN APP SCREEN NAVIGATION
 (function () {
   const nav = document.querySelector(".app-bottom-nav");
-  if (!nav) return;
+  const main = document.querySelector("main");
+
+  if (!nav || !main) return;
 
   const screenIds = [
     "home", "preamble", "rights",
     "articles", "quiz", "notes"
   ];
 
+  const home = document.getElementById("home");
+  const dashboard = document.getElementById("appDashboard");
+
   function showScreen(id) {
-    screenIds.forEach(screenId => {
-      const screen = document.getElementById(screenId);
-      if (screen) {
-        screen.style.display = screenId === id ? "" : "none";
-      }
+    if (!screenIds.includes(id)) return;
+
+    Array.from(main.children).forEach(section => {
+      section.style.display =
+        section.id === id ? "" : "none";
     });
-// Hide original Home content when dashboard is active
-const home = document.getElementById("home");
-const dashboard = document.getElementById("appDashboard");
 
-if (home && dashboard) {
-  Array.from(home.children).forEach(child => {
-    if (child !== dashboard) {
-      child.style.display = id === "home" ? "none" : "";
+    if (home && dashboard) {
+      Array.from(home.children).forEach(child => {
+        if (child !== dashboard) {
+          child.style.display = "none";
+        }
+      });
+
+      dashboard.style.display = id === "home" ? "" : "none";
     }
-  });
 
-  dashboard.style.display = id === "home" ? "" : "none";
-}
     nav.querySelectorAll("a").forEach(link => {
       link.classList.toggle(
         "active",
@@ -206,6 +210,7 @@ if (home && dashboard) {
       );
     });
 
+    document.body.classList.add("app-screen-mode");
     window.scrollTo(0, 0);
   }
 
@@ -231,6 +236,7 @@ if (home && dashboard) {
 
   showScreen("home");
 })();
+
 
 // SAMVIDHAN splash screen control
 window.addEventListener("load", function () {
