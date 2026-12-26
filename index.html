@@ -28,6 +28,19 @@
       <span></span>
     </div>
     <small>JUSTICE • LIBERTY • EQUALITY • FRATERNITY</small>
+    <script>
+setTimeout(function () {
+  const splash = document.getElementById("appSplash");
+
+  if (splash) {
+    splash.classList.add("hide");
+
+    setTimeout(function () {
+      splash.remove();
+    }, 700);
+  }
+}, 2500);
+    </script>
   </div>
 </div>
 <div class="tricolour-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
